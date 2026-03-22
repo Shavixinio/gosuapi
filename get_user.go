@@ -5,8 +5,8 @@ import (
 	"fmt"
 )
 
-func (c *Client) GetUser(username string) (*User, error) {
-	url := fmt.Sprintf("https://osu.ppy.sh/api/v2/users/%s", username)
+func (c *Client) GetUser(username string, ruleset Ruleset) (*User, error) {
+	url := fmt.Sprintf("https://osu.ppy.sh/api/v2/users/%s/%s", username, ruleset)
 
 	resp, err := c.Get(url)
 	if err != nil {
