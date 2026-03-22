@@ -1,19 +1,10 @@
 package gosuapi
 
-type Ruleset int
+type Ruleset string
 
 const (
-	Osu Ruleset = iota
-	Taiko
-	Fruits
-	Mania
+	Osu    = "osu"
+	Taiko  = "taiko"
+	Fruits = "fruits"
+	Mania  = "mania"
 )
-
-var rulesetNames = map[Ruleset]string{
-	Osu:    "osu!", // As in osu!standard
-	Taiko:  "Taiko",
-	Fruits: "Fruits",
-	Mania:  "Mania",
-}
-
-// TODO: Something about this being unused?
