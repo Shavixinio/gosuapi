@@ -15,23 +15,31 @@ gosuapi is an API wrapper for [osu!api v2](https://osu.ppy.sh/docs/index.html#in
 package main
 
 import (
-    "fmt"
-    "log"
+	"fmt"
+	"log"
+	"os"
 
-    "github.com/Shavixinio/gosuapi"
+	"github.com/Shavixinio/gosuapi"
 )
 
 func main() {
-    client, err := gosuapi.InitClient("CLIENT_ID", "CLIENT_SECRET")
-    if err != nil {
+	client, err := gosuapi.InitClient("CLIENT_ID", "CLIENT_SECRET")
+	if err != nil {
 		panic(err)
 	}
-	resp, err := client.GetUser("Shavix")
+
+	myRequest := gosuapi.Request{
+		Username: "Shavix",
+		Ruleset:  gosuapi.Taiko,
+	}
+
+	resp, err := client.GetUser(myRequest)
 	if err != nil {
 		log.Fatalf("Error getting user: %v", err)
 	}
 	fmt.Println(resp)
 }
+
 ```
 
 ## Contributing
